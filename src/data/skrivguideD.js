@@ -244,6 +244,72 @@ export const REWRITE_ITEMS = [
   },
 ];
 
+// Pointers for improving a text, taken from the class's own corrections.
+export const POINTERS = [
+  {
+    area: "Struktur",
+    tip: "Dela texten i tre delar: inledning, två förslag, avslutning. Ett ämne per stycke, och börja stycket med en mening som säger vad det handlar om.",
+    example: "Först och främst … / När det gäller … / Sist men inte minst …",
+  },
+  {
+    area: "Sambandsord",
+    tip: "Knyt ihop meningarna. Utan sambandsord blir texten en lista av lösryckta meningar.",
+    wrong: "Sverige är kallt. Du köper jacka.",
+    right: "Sverige är kallt, så du behöver köpa en jacka.",
+  },
+  {
+    area: "Hela meningar",
+    tip: "Varje mening behöver subjekt och verb. Skriv inte bara nyckelord.",
+    wrong: "Inte samma i Sverige.",
+    right: "Det är inte samma sak i Sverige.",
+  },
+  {
+    area: "att-sats",
+    tip: "Efter tycka, tro och hoppas: att + subjekt + verb.",
+    wrong: "Jag tycker du köpa jacka. Jag hoppas du har bra.",
+    right: "Jag tycker att du ska köpa en jacka. Jag hoppas att du har det bra.",
+  },
+  {
+    area: "Infinitiv efter hjälpverb",
+    tip: "Efter vill, ska, måste och kan står verbet i infinitiv, utan att.",
+    wrong: "Om du vill hyr lägenhet. Du måste också har personnummer.",
+    right: "Om du vill hyra en lägenhet. Du måste också ha ett personnummer.",
+  },
+  {
+    area: "en / ett och plural",
+    tip: "Kontrollera artikel, plural och bestämd form. Om något är dyrt, skriv om saken, inte om landet.",
+    wrong: "Sverige är mycket dyr. Det finns många hemsida. Men det är dyr.",
+    right: "Priserna är höga i Sverige. Det finns många hemsidor. Men de är dyra.",
+  },
+  {
+    area: "Adjektivets a-form",
+    tip: "Efter plural och bestämd form får adjektivet a: svenska filmer, varma kläder.",
+    wrong: "titta på svensk film · varm kläder",
+    right: "titta på svenska filmer · varma kläder",
+  },
+  {
+    area: "Partikelverb och reflexiva verb",
+    tip: "Lär dig verben med sin partikel eller sitt sig. Det är där felen sitter.",
+    wrong: "titta internet · lyssnar musik · du kan lära",
+    right: "titta på internet · lyssna på musik · du kan lära dig",
+  },
+  {
+    area: "Var konkret",
+    tip: "Säg vad du menar i stället för att lämna läsaren att gissa.",
+    wrong: "Du kan internet bra.",
+    right: "Det är bra om du kan använda internet, eftersom många myndigheter har e-tjänster på sina hemsidor.",
+  },
+  {
+    area: "Tid och utveckling",
+    tip: "Visa hur något förändras: i början, efter ett tag, så småningom, när du har bott här ett tag.",
+    example: "I början kan det vara svårt att förstå svenska. Efter ett tag blir det lättare.",
+  },
+  {
+    area: "Sista genomläsningen",
+    tip: "Läs texten högt innan du lämnar in. Svara på alla punkter i uppgiften, ha minst tre sambandsord och kontrollera att varje mening är en hel mening.",
+  },
+];
+
 export const WRITING_TASK = {
   title: "Ge förslag till en vän som ska flytta till Sverige",
   type: "informal_email",

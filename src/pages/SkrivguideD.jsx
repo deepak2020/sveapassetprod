@@ -3,11 +3,13 @@ import { ArrowLeft, PenLine } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import LoginGate from "@/components/shared/LoginGate";
 import ChoiceDrill from "@/components/skrivguide/ChoiceDrill";
+import Pointers from "@/components/skrivguide/Pointers";
 import TextCompare from "@/components/skrivguide/TextCompare";
 import WritingTask from "@/components/skrivguide/WritingTask";
 import { ADVICE_ITEMS, CONNECTOR_ITEMS, REWRITE_ITEMS } from "@/data/skrivguideD";
 
 const TABS = [
+  { id: "tips", label: "Så förbättrar du" },
   { id: "texter", label: "Två texter" },
   { id: "sambandsord", label: "Sambandsord" },
   { id: "rad", label: "Råd & tid" },
@@ -25,12 +27,12 @@ export default function SkrivguideD() {
       <div className="space-y-1">
         <h1 className="font-display text-2xl font-bold">Hur skriver man en bra text?</h1>
         <p className="text-sm text-muted-foreground">
-          Skrivguide för kurs D: jämför två texter, bygg meningar som hänger ihop och skriv en egen text.{" "}
+          Skrivguide för kurs D: elva punkter som förbättrar din text, två texter att jämföra och en egen uppgift.{" "}
           <span className="italic">Kurs D writing guide, CEFR B1+.</span>
         </p>
       </div>
 
-      <Tabs defaultValue="texter" className="space-y-4">
+      <Tabs defaultValue="tips" className="space-y-4">
         <TabsList className="w-full flex-wrap h-auto justify-start gap-1 p-1">
           {TABS.map((t) => (
             <TabsTrigger key={t.id} value={t.id} className="text-xs">
@@ -38,6 +40,10 @@ export default function SkrivguideD() {
             </TabsTrigger>
           ))}
         </TabsList>
+
+        <TabsContent value="tips">
+          <Pointers />
+        </TabsContent>
 
         <TabsContent value="texter">
           <TextCompare />
