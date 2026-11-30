@@ -16,8 +16,11 @@ export default async function (req) {
 
     if (!text.trim()) return Response.json({ error: 'text is required' }, { status: 400 });
 
+    const course = body.course === 'D' ? 'D' : 'C';
+    const cefr = course === 'D' ? 'B1+, mot B2' : 'B1, mot B1+';
+
     const llm = await base44.integrations.Core.InvokeLLM({
-      prompt: `Du är Svea, lärare i svenska som andraspråk. Du bedömer en skrivuppgift på SFI kurs C (CEFR B1, mot B1+).
+      prompt: `Du är Svea, lärare i svenska som andraspråk. Du bedömer en skrivuppgift på SFI kurs ${course} (CEFR ${cefr}).
 
 UPPGIFT: ${String(prompt.title || '').slice(0, 200)}
 TEXTTYP: ${String(prompt.type || 'informal_email')}
@@ -32,8 +35,8 @@ ${text}
 """
 
 Regler:
-- Markera bara verkliga fel som finns i texten. Hitta aldrig på fel och rätta inte stil som är godtagbar på C-nivå.
-- Håll rättelserna på SFI C-nivå och behåll elevens egna ord så långt det går.
+- Markera bara verkliga fel som finns i texten. Hitta aldrig på fel och rätta inte stil som är godtagbar på ${course}-nivå.
+- Håll rättelserna på SFI ${course}-nivå och behåll elevens egna ord så långt det går.
 - Bedöm uppgiftsuppfyllelse (alla punkter), struktur, ordförråd och grammatik.
 - Kom ihåg: "måste inte" betyder "do not have to", inte "must not". "Också" används i positiva satser och "heller" i negativa.
 - estimated_grade: ett av F, E, D, C, B, A.

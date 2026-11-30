@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { PenSquare, Sparkles, BookOpen, RotateCcw } from "lucide-react";
+import { Link } from "react-router-dom";
+import { PenSquare, Sparkles, BookOpen, RotateCcw, BookMarked, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import GymSessionV2 from "@/components/gym/GymSessionV2";
@@ -139,6 +140,24 @@ export default function Speaking() {
 
       {/* Writing missions: words → sentences → paragraph → full text */}
       <WritingMissionsCard />
+
+      {/* Kurs D writing guide: two texts, connectors, own text */}
+      <Link
+        to="/skrivguide"
+        className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card p-5 hover:border-primary/50 transition-colors"
+      >
+        <span className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <BookMarked className="w-5 h-5 text-primary" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-semibold text-sm">Skrivguide kurs D</span>
+          <span className="block text-xs text-muted-foreground mt-0.5">
+            Hur skriver man en bra text? Två texter, sambandsord och egen skrivning ·{" "}
+            <span className="italic">Kurs D</span>
+          </span>
+        </span>
+        <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0" />
+      </Link>
 
       {/* Writing practice with AI feedback */}
       <SkrivCard />
