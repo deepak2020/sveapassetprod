@@ -14,6 +14,8 @@ Varje övning: en fel mening (wrong) med ett tydligt, typiskt fel för SFI 3D-el
 
 Använd inte dessa meningar: ${used}
 
+Kontrollera varje övning noga: wrong-meningen måste innehålla exakt ett tydligt fel, och right-meningen måste vara korrekt svenska. Om en mening redan är korrekt, skriv om den så att den innehåller ett fel. wrong och right får aldrig vara identiska.
+
 Skriv bara på svenska.`,
   schema: wrap({ wrong: { type: "string" }, right: { type: "string" }, rule: { type: "string" } }),
 });

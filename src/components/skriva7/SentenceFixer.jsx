@@ -128,6 +128,7 @@ Bedöm om elevens mening är korrekt svenska och löser felet. Godkänn andra or
       <MorePractice
         label="Fler meningar"
         config={() => moreSentenceFixes(items.map((i) => i.wrong).join(" / "))}
+        filter={(it) => it.wrong && it.right && norm(it.wrong) !== norm(it.right)}
         onItems={(extra) =>
           setItems((prev) => [...prev, ...extra.map((it, i) => ({ ...it, n: prev.length + i + 1 }))])
         }

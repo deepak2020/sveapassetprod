@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 
 // Asks Svea for another batch of exercises and hands them to the step.
-export default function MorePractice({ config, onItems, label = "Fler övningar" }) {
+export default function MorePractice({ config, onItems, label = "Fler övningar", filter }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -15,8 +15,9 @@ export default function MorePractice({ config, onItems, label = "Fler övningar"
       const { prompt, schema } = config();
       const res = await base44.integrations.Core.InvokeLLM({ prompt, response_json_schema: schema });
       const items = res?.items || [];
-      if (!items.length) setError("Inga nya övningar kom fram. Försök igen.");
-      else onItems(items);
+      const usable = filter ? items.filter(filter) : items;
+      if (!usable.length) setError("Inga nya övningar kom fram. Försök igen.");
+      else onItems(usable);
     } catch {
       setError("Det gick inte att skapa fler övningar just nu.");
     } finally {
