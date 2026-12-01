@@ -55,6 +55,7 @@ import Practice3CTopic from './pages/Practice3CTopic';
 import Sfi3cFusklapp from './pages/Sfi3cFusklapp';
 import WritingPractice from './pages/WritingPractice';
 import SkrivguideD from './pages/SkrivguideD';
+import Skriva7Steg from './pages/Skriva7Steg';
 import WritingPromptPage from './pages/WritingPrompt';
 import WritingErrors from './pages/WritingErrors';
 import WritingMissions from './pages/WritingMissions';
@@ -107,6 +108,7 @@ const AuthenticatedApp = () => {
         <Route path="/3c/fusklapp" element={<Sfi3cFusklapp />} />
         <Route path="/3c/:topicId" element={<Practice3CTopic />} />
         <Route path="/skrivguide" element={<SkrivguideD />} />
+        <Route path="/skriva-7-steg" element={<Skriva7Steg />} />
         <Route path="/writing-practice" element={<WritingPractice />} />
         <Route path="/writing-practice/errors" element={<WritingErrors />} />
         <Route path="/writing-practice/:promptId" element={<WritingPromptPage />} />

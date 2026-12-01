@@ -285,6 +285,28 @@ export default function Grammar() {
         </div>
       </Link>
 
+      {/* Kurs D writing trainer — seven steps from sentences to a timed text */}
+      <Link
+        to="/skriva-7-steg"
+        className="block mb-6 rounded-2xl border-2 border-violet-300 dark:border-violet-800 bg-violet-50/50 dark:bg-violet-950/20 p-5 hover:border-violet-500 hover:shadow-md transition-all"
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center shrink-0">
+            <span className="text-xl">✍️</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="font-bold text-lg">Skriva i sju steg – SFI 3D</h2>
+            <p className="text-xs italic text-muted-foreground">Writing trainer · sentences to a full timed text</p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Rätta meningar, bygg stycken, öva inledningar och avslutningar, planera, skriv och logga dina fel.
+            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-700 dark:text-violet-300 mt-2">
+              Öva skrivande <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </div>
+      </Link>
+
       {loading && (
         <div className="flex items-center justify-center gap-2 py-6 text-muted-foreground text-sm">
           <Loader2 className="w-4 h-4 animate-spin" /> Loading grammar content…
