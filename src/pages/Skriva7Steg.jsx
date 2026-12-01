@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PenSquare, Clock } from "lucide-react";
-import { STEPS, OPENINGS, OPENING_CHOICES, TIMELINE } from "@/data/skriva7";
+import { STEPS, OPENINGS, OPENING_CHOICES, SENTENCE_CHOICES, TIMELINE } from "@/data/skriva7";
 import SentenceFixer from "@/components/skriva7/SentenceFixer";
 import ParagraphBuilder from "@/components/skriva7/ParagraphBuilder";
 import ChoiceDrill from "@/components/skrivguide/ChoiceDrill";
@@ -57,7 +57,15 @@ export default function Skriva7Steg() {
         <p className="text-xs italic text-muted-foreground">{active.en}</p>
       </div>
 
-      {step === 1 && <SentenceFixer />}
+      {step === 1 && (
+        <div className="space-y-6">
+          <SentenceFixer />
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold">Snabbquiz: välj den korrekta meningen</h3>
+            <ChoiceDrill items={SENTENCE_CHOICES} intro="Tolv frågor. Välj den mening som är rätt." />
+          </div>
+        </div>
+      )}
       {step === 2 && <ParagraphBuilder />}
       {step === 3 && (
         <div className="space-y-4">

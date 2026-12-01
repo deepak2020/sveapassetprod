@@ -60,6 +60,178 @@ export const SENTENCE_FIXES = [
     right: "Igår gick jag till affären.",
     rule: "Verbet står på plats 2 i huvudsatsen. Igår = plats 1, gick = plats 2.",
   },
+  {
+    n: 9,
+    wrong: "Jag tycker om att lär mig svenska.",
+    right: "Jag tycker om att lära mig svenska.",
+    rule: "att + infinitiv: att lära mig.",
+  },
+  {
+    n: 10,
+    wrong: "Vi har bodde i Stockholm förra året.",
+    right: "Vi bodde i Stockholm förra året.",
+    rule: "förra året är avslutad tid: preteritum, inte har + supinum.",
+  },
+  {
+    n: 11,
+    wrong: "Det finns mycket människor här.",
+    right: "Det finns många människor här.",
+    rule: "många med räknebara ord i plural, mycket med oböjliga.",
+  },
+  {
+    n: 12,
+    wrong: "Min syster är mer gammal än jag.",
+    right: "Min syster är äldre än jag.",
+    rule: "Komparativ: äldre, inte mer + gammal.",
+  },
+  {
+    n: 13,
+    wrong: "Han frågade mig vad heter jag.",
+    right: "Han frågade mig vad jag heter.",
+    rule: "I en bisats kommer subjektet före verbet: vad jag heter.",
+  },
+  {
+    n: 14,
+    wrong: "När jag kom hem, jag lagade mat.",
+    right: "När jag kom hem lagade jag mat.",
+    rule: "Bisatsen först, sedan verbet, sedan subjektet: lagade jag.",
+  },
+  {
+    n: 15,
+    wrong: "Jag är intresserad i musik.",
+    right: "Jag är intresserad av musik.",
+    rule: "intresserad av, inte intresserad i.",
+  },
+  {
+    n: 16,
+    wrong: "På helgen jag träffar mina vänner.",
+    right: "På helgen träffar jag mina vänner.",
+    rule: "Verbet på plats 2: På helgen träffar jag.",
+  },
+  {
+    n: 17,
+    wrong: "Hon har en bra jobb.",
+    right: "Hon har ett bra jobb.",
+    rule: "jobb är ett-ord: ett jobb.",
+  },
+  {
+    n: 18,
+    wrong: "Jag tycker att svenska grammatik är svårt.",
+    right: "Jag tycker att svensk grammatik är svår.",
+    rule: "grammatik är en-ord: svensk grammatik, den är svår.",
+  },
+  {
+    n: 19,
+    wrong: "Han är sjuk, därför han kommer inte idag.",
+    right: "Han är sjuk, därför kommer han inte idag.",
+    rule: "Efter därför kommer verbet först: därför kommer han.",
+  },
+  {
+    n: 20,
+    wrong: "Jag har aldrig varit i Göteborg, men jag vill åka där.",
+    right: "Jag har aldrig varit i Göteborg, men jag vill åka dit.",
+    rule: "dit när man rör sig mot en plats, där när man redan är på platsen.",
+  },
+  {
+    n: 21,
+    wrong: "Kan du förklara mig regeln?",
+    right: "Kan du förklara regeln för mig?",
+    rule: "förklara något för någon.",
+  },
+  {
+    n: 22,
+    wrong: "Igår har jag skrivit ett mejl till min chef.",
+    right: "Igår skrev jag ett mejl till min chef.",
+    rule: "igår kräver preteritum: skrev.",
+  },
+  {
+    n: 23,
+    wrong: "Jag väntar på bussen i tjugo minuter.",
+    right: "Jag har väntat på bussen i tjugo minuter.",
+    rule: "En tid som pågår fram till nu: har + supinum + i tjugo minuter.",
+  },
+  {
+    n: 24,
+    wrong: "Vi måste anmäla oss innan fredag, annars vi kan inte delta.",
+    right: "Vi måste anmäla oss innan fredag, annars kan vi inte delta.",
+    rule: "annars räknas som plats 1: annars kan vi inte.",
+  },
+];
+
+// Step 1 quick quiz: pick the sentence that is correct.
+export const SENTENCE_CHOICES = [
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Jag tycker du ska söker jobbet.", "Jag tycker att du ska söka jobbet.", "Jag tycker att du ska söker jobbet."],
+    correct_index: 1,
+    why: "tycker att + subjekt + ska + infinitiv (söka).",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Igår jag gick till vårdcentralen.", "Igår gick jag till vårdcentralen igår.", "Igår gick jag till vårdcentralen."],
+    correct_index: 2,
+    why: "Tidsuttrycket först, sedan verbet, sedan subjektet.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Han har bott i Sverige i tre år.", "Han har bott i Sverige sedan tre år.", "Han bor i Sverige sedan tre år."],
+    correct_index: 0,
+    why: "En period: i tre år. sedan används om en tidpunkt: sedan 2023.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Det finns mycket lediga jobb i staden.", "Det finns många lediga jobb i staden.", "Det finns många ledig jobb i staden."],
+    correct_index: 1,
+    why: "många + plural, och adjektivet får a-form: lediga jobb.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Jag är intresserad i att arbeta med kunder.", "Jag är intresserad för att arbeta med kunder.", "Jag är intresserad av att arbeta med kunder."],
+    correct_index: 2,
+    why: "intresserad av + att + infinitiv.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["När jag kom till Sverige började jag på SFI.", "När jag kom till Sverige jag började på SFI.", "När jag kom till Sverige började på SFI jag."],
+    correct_index: 0,
+    why: "Efter en inledande bisats: verbet, sedan subjektet.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Jag måste lär mig svenska snabbare.", "Jag måste lära mig svenska snabbare.", "Jag måste lära svenska snabbare mig."],
+    correct_index: 1,
+    why: "måste + infinitiv (lära) och reflexivt lära mig.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Vi ses på måndag om det passar du.", "Vi ses på måndag om passar det dig.", "Vi ses på måndag om det passar dig."],
+    correct_index: 2,
+    why: "om det passar dig: subjekt, verb, objekt i bisatsen.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Kan du förklara regeln för mig?", "Kan du förklara mig regeln?", "Kan du förklara för regeln mig?"],
+    correct_index: 0,
+    why: "förklara något för någon.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Det är svårt att hitta lägenhet i Stockholm.", "Det är svårt hitta en lägenhet i Stockholm.", "Det är svårt att hitta en lägenhet i Stockholm."],
+    correct_index: 2,
+    why: "att + infinitiv, och en lägenhet behöver artikeln.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Trots att jag var trött, jag gick till skolan.", "Trots att jag var trött gick jag till skolan.", "Trots att jag var trött gick till skolan jag."],
+    correct_index: 1,
+    why: "Bisatsen först, sedan verbet och subjektet: gick jag.",
+  },
+  {
+    prompt: "Vilken mening är korrekt?",
+    options: ["Jag skulle vilja bokar ett möte nästa vecka.", "Jag skulle vilja att boka ett möte nästa vecka.", "Jag skulle vilja boka ett möte nästa vecka."],
+    correct_index: 2,
+    why: "skulle vilja + infinitiv utan att: boka.",
+  },
 ];
 
 export const CHECKLIST = [
@@ -161,6 +333,76 @@ export const OPENING_CHOICES = [
     ],
     correct_index: 1,
     why: "Till grannen: tacka för förståelsen och avsluta vänligt men sakligt.",
+  },
+  {
+    prompt: "Du skriver till din lärare för att fråga om en uppgift. Vilken inledning passar?",
+    options: [
+      "Tjena! Jag fattar inte uppgiften alltså.",
+      "Hej Anna, Jag heter Ali och jag går i din kurs. Jag skriver för att fråga om uppgiften.",
+      "Hej! Jag bor i lägenhet 3 och jag vill gärna prata om uppgiften.",
+    ],
+    correct_index: 1,
+    why: "Till en lärare: namn, vem du är, vilken kurs och ärendet.",
+  },
+  {
+    prompt: "Samma mejl till läraren. Vilket avslut passar?",
+    options: [
+      "Tack på förhand! Med vänliga hälsningar, Ali",
+      "Hör av dig! Många hälsningar, Ali",
+      "Tack för att du förstår! Kram, Ali",
+    ],
+    correct_index: 0,
+    why: "Till en lärare håller du en vänlig men formell ton: tack på förhand.",
+  },
+  {
+    prompt: "Du skriver till Försäkringskassan om ett bidrag. Vilken inledning passar?",
+    options: [
+      "Hej! Jag vill ha pengar nu.",
+      "Hej kompisar på Försäkringskassan!",
+      "Hej, Jag heter Ali och jag skriver till er angående min ansökan om bidrag.",
+    ],
+    correct_index: 2,
+    why: "Till en myndighet: vem du är och exakt vad ärendet gäller.",
+  },
+  {
+    prompt: "Du skriver till ett företag och vill ha ett svar. Vilket avslut passar?",
+    options: [
+      "Hoppas vi ses snart! Många hälsningar, Ali",
+      "Tack på förhand. Med vänliga hälsningar, Ali",
+      "Tack för att du förstår! Vänliga hälsningar, Ali",
+    ],
+    correct_index: 1,
+    why: "Till ett företag: tack på förhand och med vänliga hälsningar.",
+  },
+  {
+    prompt: "Du bjuder hem en vän på middag. Vilken inledning passar?",
+    options: [
+      "Hej Sara! Jag hoppas att allt är bra med dig. Jag skriver för att bjuda hem dig på middag på lördag.",
+      "Hej, Jag heter Ali och jag skriver till dig angående middag.",
+      "Hej! Jag bor i lägenhet 3 och jag vill gärna prata om middag.",
+    ],
+    correct_index: 0,
+    why: "Till en vän: personlig hälsning och sedan ärendet i samma ton.",
+  },
+  {
+    prompt: "Du skriver till din hyresvärd om en trasig kran. Vilken inledning passar?",
+    options: [
+      "Tjena! Kranen är trasig, fixa den.",
+      "Hej, Jag bor i lägenhet 12 och jag vill rapportera ett problem med kranen i badrummet.",
+      "Hej! Jag hoppas att allt är bra med dig. Jag skriver för att…",
+    ],
+    correct_index: 1,
+    why: "Till hyresvärden: var du bor och vad som är fel, sakligt och tydligt.",
+  },
+  {
+    prompt: "Samma mejl till hyresvärden. Vilket avslut passar?",
+    options: [
+      "Hoppas vi ses snart! Många hälsningar, Ali",
+      "Tack på förhand! Vänliga hälsningar, Ali",
+      "Hör av dig! Kram, Ali",
+    ],
+    correct_index: 1,
+    why: "Artigt och tydligt: tack på förhand och vänliga hälsningar.",
   },
 ];
 
