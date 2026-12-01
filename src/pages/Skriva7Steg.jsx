@@ -1,6 +1,10 @@
 import { useState } from "react";
-import { PenSquare, Clock } from "lucide-react";
+import { PenSquare, Clock, Printer } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { STEPS, OPENINGS, OPENING_CHOICES, SENTENCE_CHOICES, TIMELINE } from "@/data/skriva7";
+import MorePractice from "@/components/skriva7/MorePractice";
+import { moreOpeningChoices } from "@/lib/skriva7More";
+import { printSkriva7 } from "@/lib/skriva7Print";
 import SentenceFixer from "@/components/skriva7/SentenceFixer";
 import ParagraphBuilder from "@/components/skriva7/ParagraphBuilder";
 import ChoiceDrill from "@/components/skrivguide/ChoiceDrill";
@@ -11,13 +15,19 @@ import TimedWriter from "@/components/skriva7/TimedWriter";
 
 export default function Skriva7Steg() {
   const [step, setStep] = useState(1);
+  const [openingItems, setOpeningItems] = useState(OPENING_CHOICES);
   const active = STEPS.find((s) => s.n === step);
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 pb-24 md:pb-10 space-y-6">
       <div className="space-y-2">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10">
-          <PenSquare className="w-6 h-6 text-primary" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10">
+            <PenSquare className="w-6 h-6 text-primary" />
+          </div>
+          <Button size="sm" variant="outline" className="gap-1.5 shrink-0" onClick={printSkriva7}>
+            <Printer className="w-4 h-4" /> Skriv ut
+          </Button>
         </div>
         <h1 className="font-display text-2xl font-bold">Skriva i sju steg · SFI 3D</h1>
         <p className="text-sm text-muted-foreground">
@@ -92,7 +102,12 @@ export default function Skriva7Steg() {
           <p className="text-sm text-muted-foreground">
             Memorise two openings and two endings and use them every time. Then write one opening and one ending for each of the three types, using your own names and topics.
           </p>
-          <ChoiceDrill items={OPENING_CHOICES} intro="Välj rätt inledning eller avslutning för situationen." />
+          <ChoiceDrill items={openingItems} intro="Välj rätt inledning eller avslutning för situationen." />
+          <MorePractice
+            label="Fler frågor"
+            config={() => moreOpeningChoices()}
+            onItems={(extra) => setOpeningItems((prev) => [...prev, ...extra])}
+          />
         </div>
       )}
       {step === 4 && <PlanBuilder />}

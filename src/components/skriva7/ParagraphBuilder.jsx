@@ -3,6 +3,8 @@ import { Check, X, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PARAGRAPH_SETS } from "@/data/skriva7";
 import SveaCheck from "@/components/skriva7/SveaCheck";
+import MorePractice from "@/components/skriva7/MorePractice";
+import { moreParagraphs } from "@/lib/skriva7More";
 
 const countSentences = (text) => text.split(/[.!?]+/).filter((s) => s.trim().length > 2).length;
 
@@ -11,6 +13,7 @@ export default function ParagraphBuilder() {
   const [drafts, setDrafts] = useState({});
   const [checks, setChecks] = useState({});
   const [models, setModels] = useState({});
+  const [sets, setSets] = useState(PARAGRAPH_SETS);
 
   const run = (set) => {
     const text = (drafts[set.notes] || "").toLowerCase();
@@ -41,7 +44,7 @@ export default function ParagraphBuilder() {
 
       <p className="text-sm text-muted-foreground">Write one paragraph (3–4 sentences) from each set of notes.</p>
 
-      {PARAGRAPH_SETS.map((set) => {
+      {sets.map((set) => {
         const result = checks[set.notes];
         return (
           <div key={set.notes} className="rounded-2xl border border-border/60 bg-card p-4 space-y-2">
@@ -99,6 +102,12 @@ Ge feedback på svenska i högst tre meningar: vad som fungerar och vad eleven s
           </div>
         );
       })}
+
+      <MorePractice
+        label="Fler stycken"
+        config={() => moreParagraphs(sets.map((s) => s.notes).join(" / "))}
+        onItems={(extra) => setSets((prev) => [...prev, ...extra])}
+      />
     </div>
   );
 }

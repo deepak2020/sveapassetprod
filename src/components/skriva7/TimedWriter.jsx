@@ -3,6 +3,8 @@ import { Play, Pause, RotateCcw, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PROMPTS } from "@/data/skriva7";
 import SveaCheck from "@/components/skriva7/SveaCheck";
+import MorePractice from "@/components/skriva7/MorePractice";
+import { morePrompts } from "@/lib/skriva7More";
 
 const TOTAL = 30 * 60;
 
@@ -21,6 +23,7 @@ export default function TimedWriter() {
   const [left, setLeft] = useState(TOTAL);
   const [running, setRunning] = useState(false);
   const [text, setText] = useState("");
+  const [prompts, setPrompts] = useState(PROMPTS);
 
   useEffect(() => {
     if (!running || left <= 0) return;
@@ -44,7 +47,7 @@ export default function TimedWriter() {
       <div className="space-y-2">
         <p className="text-sm font-medium">Välj uppgift</p>
         <div className="space-y-1.5">
-          {PROMPTS.map((p, i) => (
+          {prompts.map((p, i) => (
             <button
               key={p}
               type="button"
@@ -58,6 +61,11 @@ export default function TimedWriter() {
             </button>
           ))}
         </div>
+        <MorePractice
+          label="Fler uppgifter"
+          config={() => morePrompts(prompts.join(" / "))}
+          onItems={(extra) => setPrompts((prev) => [...prev, ...extra.map((e) => e.text)])}
+        />
       </div>
 
       <div className="rounded-2xl border border-border/60 bg-card p-4 space-y-3">
@@ -99,7 +107,7 @@ export default function TimedWriter() {
         <SveaCheck
           label="Svea bedömer texten"
           disabled={!text.trim()}
-          prompt={`Du är Svea, svensklärare på SFI kurs D. Eleven har skrivit en text på tid (30 minuter) till uppgiften: "${PROMPTS[promptIndex]}".
+          prompt={`Du är Svea, svensklärare på SFI kurs D. Eleven har skrivit en text på tid (30 minuter) till uppgiften: "${prompts[promptIndex]}".
 
 Texten: "${text}"
 

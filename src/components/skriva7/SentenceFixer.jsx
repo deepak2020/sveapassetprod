@@ -3,6 +3,8 @@ import { Check, X, RotateCcw, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SENTENCE_FIXES, CHECKLIST } from "@/data/skriva7";
 import SveaCheck from "@/components/skriva7/SveaCheck";
+import MorePractice from "@/components/skriva7/MorePractice";
+import { moreSentenceFixes } from "@/lib/skriva7More";
 
 const norm = (s) =>
   s
@@ -16,10 +18,11 @@ export default function SentenceFixer() {
   const [typed, setTyped] = useState({});
   const [result, setResult] = useState({});
   const [key, setKey] = useState(false);
+  const [items, setItems] = useState(SENTENCE_FIXES);
 
   const right = Object.values(result).filter((v) => v === "right").length;
   const wrong = Object.values(result).filter((v) => v === "wrong").length;
-  const left = SENTENCE_FIXES.length - right - wrong;
+  const left = items.length - right - wrong;
 
   const check = (item) => {
     if (!(typed[item.n] || "").trim()) return;
@@ -50,7 +53,7 @@ export default function SentenceFixer() {
       </div>
 
       <div className="space-y-2">
-        {SENTENCE_FIXES.map((item) => {
+        {items.map((item) => {
           const state = result[item.n];
           return (
             <div
@@ -121,6 +124,14 @@ Bedöm om elevens mening är korrekt svenska och löser felet. Godkänn andra or
           );
         })}
       </div>
+
+      <MorePractice
+        label="Fler meningar"
+        config={() => moreSentenceFixes(items.map((i) => i.wrong).join(" / "))}
+        onItems={(extra) =>
+          setItems((prev) => [...prev, ...extra.map((it, i) => ({ ...it, n: prev.length + i + 1 }))])
+        }
+      />
 
       <Button size="sm" variant="ghost" className="gap-2" onClick={() => setKey((k) => !k)}>
         <Eye className="w-4 h-4" /> {key ? "Göm facit" : "Visa facit"}
