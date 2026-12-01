@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Play, Pause, RotateCcw, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PROMPTS } from "@/data/skriva7";
+import SveaCheck from "@/components/skriva7/SveaCheck";
 
 const TOTAL = 30 * 60;
 
@@ -94,6 +95,16 @@ export default function TimedWriter() {
             </Button>
           </div>
         </div>
+
+        <SveaCheck
+          label="Svea bedömer texten"
+          disabled={!text.trim()}
+          prompt={`Du är Svea, svensklärare på SFI kurs D. Eleven har skrivit en text på tid (30 minuter) till uppgiften: "${PROMPTS[promptIndex]}".
+
+Texten: "${text}"
+
+Bedöm texten på svenska: innehåll och struktur (inledning, stycken, avslutning), sambandsord, variation i meningsbyggnad och grammatik. Ge feedback i högst fyra meningar med de viktigaste sakerna att förbättra. Sätt correct till true om texten håller för kurs D. Sätt corrected till de två meningar som behöver rättas mest, med rättelsen, annars tom sträng.`}
+        />
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, X, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PARAGRAPH_SETS } from "@/data/skriva7";
+import SveaCheck from "@/components/skriva7/SveaCheck";
 
 const countSentences = (text) => text.split(/[.!?]+/).filter((s) => s.trim().length > 2).length;
 
@@ -70,6 +71,16 @@ export default function ParagraphBuilder() {
                 <Eye className="w-3.5 h-3.5" /> {models[set.notes] ? "Göm modell" : "Visa modell"}
               </Button>
             </div>
+
+            <SveaCheck
+              label="Svea läser stycket"
+              disabled={!(drafts[set.notes] || "").trim()}
+              prompt={`Du är Svea, svensklärare på SFI kurs D. Eleven har skrivit ett stycke utifrån dessa stolpar: "${set.notes}". Stycket ska ha en poäng, ett skäl (eftersom eller därför att) och ett exempel (till exempel), och använda sambandsordet "${set.connector}".
+
+Elevens stycke: "${drafts[set.notes]}"
+
+Ge feedback på svenska i högst tre meningar: vad som fungerar och vad eleven ska ändra, med fokus på struktur, sambandsord och grammatik. Sätt correct till true om stycket uppfyller kraven. Sätt corrected till en rättad version av stycket om det behövs, annars tom sträng.`}
+            />
 
             {result && (
               <ul className="space-y-1">

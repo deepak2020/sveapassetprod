@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, X, RotateCcw, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SENTENCE_FIXES, CHECKLIST } from "@/data/skriva7";
+import SveaCheck from "@/components/skriva7/SveaCheck";
 
 const norm = (s) =>
   s
@@ -89,6 +90,22 @@ export default function SentenceFixer() {
 
               {state === "right" && (
                 <p className="text-xs text-muted-foreground">{item.rule}</p>
+              )}
+
+              {state && (
+                <SveaCheck
+                  label="Svea kollar min mening"
+                  showButton={state === "wrong"}
+                  prompt={`Du är Svea, svensklärare på SFI kurs D. Eleven rättar en mening.
+
+Fel mening: "${item.wrong}"
+Elevens mening: "${(typed[item.n] || "").trim()}"
+Facit: "${item.right}"
+Regel: "${item.rule}"
+
+Bedöm om elevens mening är korrekt svenska och löser felet. Godkänn andra ordval eller ordföljder som också är korrekt svenska. Skriv feedback på svenska i högst två meningar. Sätt corrected till elevens mening rättad om den inte är korrekt, annars tom sträng.`}
+                  onResult={(res) => res.correct && setResult((r) => ({ ...r, [item.n]: "right" }))}
+                />
               )}
 
               {state === "wrong" && (
