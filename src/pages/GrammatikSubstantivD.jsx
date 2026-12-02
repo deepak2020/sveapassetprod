@@ -5,11 +5,12 @@ import { ArrowLeft, ArrowRight, BookOpen, Loader2, RotateCcw, Sparkles, Trophy }
 import { Button } from "@/components/ui/button";
 import { SUBSTANTIV_PARTS } from "@/data/substantivD";
 import SubstantivItem, { blankKey, isBlankRight } from "@/components/grammar/SubstantivItem";
+import SubstantivRule from "@/components/grammar/SubstantivRule";
 import { getNounExplanation } from "@/lib/grammarSvea";
 
 export default function GrammatikSubstantivD() {
   const [partId, setPartId] = useState(SUBSTANTIV_PARTS[0].id);
-  const [view, setView] = useState("quiz"); // quiz | result
+  const [view, setView] = useState("rule"); // rule | quiz | result
   const [current, setCurrent] = useState(0);
   const [values, setValues] = useState({});
   const [checked, setChecked] = useState(false);
@@ -76,8 +77,24 @@ export default function GrammatikSubstantivD() {
         <p className="text-sm text-muted-foreground italic mt-0.5">SFI Kurs D · quiz med Sveas förklaringar</p>
       </div>
 
+      {view === "rule" && (
+        <div className="space-y-4">
+          <SubstantivRule />
+          <Button onClick={() => setView("quiz")} className="w-full">
+            {current > 0 || score > 0 ? "Tillbaka till quizet" : "Jag har läst regeln – starta quizet"}
+          </Button>
+        </div>
+      )}
+
       {view === "quiz" && (
         <>
+          <button
+            type="button"
+            onClick={() => setView("rule")}
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <BookOpen className="w-3.5 h-3.5" /> Läs regeln igen
+          </button>
           <div className="flex gap-2">
             {SUBSTANTIV_PARTS.map((p) => (
               <button
