@@ -307,6 +307,28 @@ export default function Grammar() {
         </div>
       </Link>
 
+      {/* Kurs D noun forms — workbook-style fill-in-the-blank drills */}
+      <Link
+        to="/grammar/substantiv"
+        className="block mb-6 rounded-2xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 p-5 hover:border-emerald-500 hover:shadow-md transition-all"
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0">
+            <span className="text-xl">📚</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="font-bold text-lg">Substantiv – SFI 3D</h2>
+            <p className="text-xs italic text-muted-foreground">Noun forms · fill in the blanks</p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Obestämd och bestämd form, med och utan artikel — 53 luckövningar i två delar.
+            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 mt-2">
+              Öva substantiv <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </div>
+      </Link>
+
       {loading && (
         <div className="flex items-center justify-center gap-2 py-6 text-muted-foreground text-sm">
           <Loader2 className="w-4 h-4 animate-spin" /> Loading grammar content…
