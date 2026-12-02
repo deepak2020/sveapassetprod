@@ -3,14 +3,15 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, Loader2, RotateCcw, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SUBSTANTIV_PARTS } from "@/data/substantivD";
+import { SUBSTANTIV_PARTS, SUBSTANTIV_RULES, findSubstantivItem } from "@/data/substantivD";
 import SubstantivItem, { blankKey, isBlankRight } from "@/components/grammar/SubstantivItem";
-import SubstantivRule from "@/components/grammar/SubstantivRule";
+import RuleLesson from "@/components/grammar/RuleLesson";
 import { getNounExplanation } from "@/lib/grammarSvea";
 
 export default function GrammatikSubstantivD() {
   const [partId, setPartId] = useState(SUBSTANTIV_PARTS[0].id);
-  const [view, setView] = useState("rule"); // rule | quiz | result
+  const [view, setView] = useState("lesson"); // lesson | quiz | result
+  const [ruleIndex, setRuleIndex] = useState(0);
   const [current, setCurrent] = useState(0);
   const [values, setValues] = useState({});
   const [checked, setChecked] = useState(false);
@@ -19,6 +20,8 @@ export default function GrammatikSubstantivD() {
   const [aiLoading, setAiLoading] = useState(false);
 
   const part = SUBSTANTIV_PARTS.find((p) => p.id === partId);
+  const rule = SUBSTANTIV_RULES[ruleIndex];
+  const ruleItems = rule.itemIds.map(findSubstantivItem).filter(Boolean);
   const total = part.items.length;
   const item = part.items[current];
   const rights = item.answers.map((_, i) => isBlankRight(item, i, values[blankKey(item.id, i)]));
@@ -74,15 +77,30 @@ export default function GrammatikSubstantivD() {
 
       <div>
         <h1 className="text-2xl font-bold">Substantiv – obestämd och bestämd form</h1>
-        <p className="text-sm text-muted-foreground italic mt-0.5">SFI Kurs D · quiz med Sveas förklaringar</p>
+        <p className="text-sm text-muted-foreground italic mt-0.5">SFI Kurs D · regel för regel, med Sveas förklaringar</p>
       </div>
 
-      {view === "rule" && (
-        <div className="space-y-4">
-          <SubstantivRule />
-          <Button onClick={() => setView("quiz")} className="w-full">
-            {current > 0 || score > 0 ? "Tillbaka till quizet" : "Jag har läst regeln – starta quizet"}
-          </Button>
+      {view === "lesson" && (
+        <div className="space-y-3">
+          <RuleLesson
+            key={rule.id}
+            rule={rule}
+            items={ruleItems}
+            index={ruleIndex}
+            total={SUBSTANTIV_RULES.length}
+            doneLabel={ruleIndex + 1 < SUBSTANTIV_RULES.length ? "Nästa regel" : "Till quizet"}
+            onDone={() => {
+              if (ruleIndex + 1 < SUBSTANTIV_RULES.length) setRuleIndex((i) => i + 1);
+              else setView("quiz");
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setView("quiz")}
+            className="w-full text-xs text-muted-foreground hover:text-foreground"
+          >
+            Hoppa till quizet
+          </button>
         </div>
       )}
 
@@ -90,10 +108,13 @@ export default function GrammatikSubstantivD() {
         <>
           <button
             type="button"
-            onClick={() => setView("rule")}
+            onClick={() => {
+              setRuleIndex(0);
+              setView("lesson");
+            }}
             className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            <BookOpen className="w-3.5 h-3.5" /> Läs regeln igen
+            <BookOpen className="w-3.5 h-3.5" /> Läs reglerna igen
           </button>
           <div className="flex gap-2">
             {SUBSTANTIV_PARTS.map((p) => (

@@ -73,3 +73,55 @@ export const SUBSTANTIV_PARTS = [
     ],
   },
 ];
+
+// Reglerna lärs ut en i taget, med några meningar att öva på efter varje regel.
+export const SUBSTANTIV_RULES = [
+  {
+    id: "r1",
+    title: "Obestämd form – en eller ett",
+    explanation:
+      "Alla svenska substantiv har genus: en eller ett. I obestämd form står substantivet utan bestämd ändelse: en bil, ett hus. Vi använder obestämd form när något är obestämt, eller första gången vi nämner det.",
+    examples: ["en bil", "ett hus", "en dator", "ett plåster"],
+    itemIds: ["6-9", "6-16", "6-19", "7-16"],
+  },
+  {
+    id: "r2",
+    title: "Bestämd form singular – bilen, huset",
+    explanation:
+      "När vi vet vilken sak det gäller sätter vi bestämd ändelse på substantivet: -en eller -n för en-ord, -et för ett-ord. Vi behöver ingen artikel framför: bilen, inte \"den bil\".",
+    examples: ["bilen", "arbetsförmedlingen", "huset", "kontraktet"],
+    itemIds: ["6-5", "6-6", "6-10", "6-17"],
+  },
+  {
+    id: "r3",
+    title: "Plural – bilar, bilarna",
+    explanation:
+      "I plural får substantivet en pluraländelse: -ar, -er, -or, eller ingen ändelse alls (hus). Bestämd plural får dessutom -na eller -en: bilarna, husen.",
+    examples: ["bilar → bilarna", "konserter", "platser", "husen"],
+    itemIds: ["6-3", "7-15", "6-21", "7-20"],
+  },
+  {
+    id: "r4",
+    title: "Efter vissa ord – obestämd form",
+    explanation:
+      "Efter min, din, hans, hennes, vår, er, deras, vilken/vilket/vilka, samma, många, några och inga står substantivet i obestämd form. Det gäller även efter en och ett.",
+    examples: ["min bil", "vilken utbildning", "samma språk", "många kalorier", "inga platser"],
+    itemIds: ["7-6", "7-11", "7-12", "7-25", "7-1"],
+  },
+  {
+    id: "r5",
+    title: "Den, det, de – när vi pekar tillbaka",
+    explanation:
+      "När vi pekar tillbaka på något vi redan har nämnt använder vi den, det eller de + bestämd form: den nya bilen, det stora huset, de där husen.",
+    examples: ["den nya bilen", "det stora huset", "den tidningen", "de där husen"],
+    itemIds: ["7-14", "7-17", "7-23", "7-7"],
+  },
+];
+
+export const findSubstantivItem = (id) => {
+  for (const part of SUBSTANTIV_PARTS) {
+    const found = part.items.find((it) => it.id === id);
+    if (found) return found;
+  }
+  return null;
+};
