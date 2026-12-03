@@ -7,6 +7,7 @@ import { SUBSTANTIV_PARTS, SUBSTANTIV_RULES } from "@/data/substantivD";
 import { RULE_ITEMS } from "@/data/substantivRuleItems";
 import SubstantivItem, { blankKey, isBlankRight } from "@/components/grammar/SubstantivItem";
 import RuleLesson from "@/components/grammar/RuleLesson";
+import SubstantivDecisionFlow from "@/components/grammar/SubstantivDecisionFlow";
 import { getNounExplanation } from "@/lib/grammarSvea";
 
 export default function GrammatikSubstantivD() {
@@ -83,6 +84,7 @@ export default function GrammatikSubstantivD() {
 
       {view === "lesson" && (
         <div className="space-y-3">
+          <SubstantivDecisionFlow />
           <RuleLesson
             key={rule.id}
             rule={rule}
