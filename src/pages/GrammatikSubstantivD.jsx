@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, Loader2, RotateCcw, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SUBSTANTIV_PARTS, SUBSTANTIV_RULES, findSubstantivItem } from "@/data/substantivD";
+import { SUBSTANTIV_PARTS, SUBSTANTIV_RULES } from "@/data/substantivD";
+import { RULE_ITEMS } from "@/data/substantivRuleItems";
 import SubstantivItem, { blankKey, isBlankRight } from "@/components/grammar/SubstantivItem";
 import RuleLesson from "@/components/grammar/RuleLesson";
 import { getNounExplanation } from "@/lib/grammarSvea";
@@ -21,7 +22,7 @@ export default function GrammatikSubstantivD() {
 
   const part = SUBSTANTIV_PARTS.find((p) => p.id === partId);
   const rule = SUBSTANTIV_RULES[ruleIndex];
-  const ruleItems = rule.itemIds.map(findSubstantivItem).filter(Boolean);
+  const ruleItems = RULE_ITEMS[rule.id] || [];
   const total = part.items.length;
   const item = part.items[current];
   const rights = item.answers.map((_, i) => isBlankRight(item, i, values[blankKey(item.id, i)]));
