@@ -86,22 +86,54 @@ export const SUBSTANTIV_RULES = [
   },
   {
     id: "r2",
-    title: "Bestämd form singular – bilen, huset",
+    title: "Plural av en-ord – bilar, konserter, platser",
     explanation:
-      "När vi vet vilken sak det gäller sätter vi bestämd ändelse på substantivet: -en eller -n för en-ord, -et för ett-ord. Vi behöver ingen artikel framför: bilen, inte \"den bil\".",
-    examples: ["bilen", "arbetsförmedlingen", "huset", "kontraktet"],
-    itemIds: ["6-5", "6-6", "6-10", "6-17"],
+      "En-ord får pluraländelse i obestämd plural. Vanligast är -ar (bil → bilar), -er (konsert → konserter) och -or (flicka → flickor). Några en-ord byter vokal: man → män, hand → händer.",
+    examples: ["bil → bilar", "konsert → konserter", "plats → platser", "vakt → vakter"],
+    itemIds: ["6-3", "7-15", "7-20"],
   },
   {
     id: "r3",
-    title: "Plural – bilar, bilarna",
+    title: "Plural av ett-ord – hus, barn, föremål",
     explanation:
-      "I plural får substantivet en pluraländelse: -ar, -er, -or, eller ingen ändelse alls (hus). Bestämd plural får dessutom -na eller -en: bilarna, husen.",
-    examples: ["bilar → bilarna", "konserter", "platser", "husen"],
-    itemIds: ["6-3", "7-15", "6-21", "7-20"],
+      "De flesta ett-ord som slutar på konsonant har samma form i plural: ett hus → hus, ett barn → barn, ett föremål → föremål. Ett-ord som slutar på vokal får -n: ett äpple → äpplen, ett yrke → yrken. Några får -er: ett land → länder.",
+    examples: ["ett hus → hus", "ett barn → barn", "ett äpple → äpplen", "ett land → länder"],
+    itemIds: ["6-8", "7-9"],
   },
   {
     id: "r4",
+    title: "Bestämd form singular av en-ord – bilen",
+    explanation:
+      "Bestämd form av ett en-ord får -en eller -n: bil → bilen, skola → skolan, vecka → veckan. Vi sätter ingen artikel framför: bilen, inte \"den bil\".",
+    examples: ["bil → bilen", "skola → skolan", "vecka → veckan", "brandkår → brandkåren"],
+    itemIds: ["6-5", "6-12", "7-8", "6-15"],
+  },
+  {
+    id: "r5",
+    title: "Bestämd form singular av ett-ord – huset",
+    explanation:
+      "Bestämd form av ett ett-ord får -et: hus → huset, kontrakt → kontraktet, pris → priset. Om ordet slutar på vokal blir ändelsen -t: ett kafé → kaféet. Ingen artikel framför: huset, inte \"det hus\".",
+    examples: ["hus → huset", "kontrakt → kontraktet", "pris → priset", "bröst → bröstet"],
+    itemIds: ["6-10", "6-17", "7-10", "6-20"],
+  },
+  {
+    id: "r6",
+    title: "Bestämd plural av en-ord – bilarna",
+    explanation:
+      "Bestämd plural av en-ord får -na eller -en efter pluraländelsen: bilar → bilarna, konserter → konserterna, flickor → flickorna. En-ord som slutar på -are får bara -na: deltagare → deltagarna.",
+    examples: ["bilar → bilarna", "treor → treorna", "skor → skorna", "deltagare → deltagarna"],
+    itemIds: ["6-2", "7-17", "7-30"],
+  },
+  {
+    id: "r7",
+    title: "Bestämd plural av ett-ord – husen, äpplena",
+    explanation:
+      "Bestämd plural av ett-ord får -en eller -na: hus → husen, barn → barnen, äpplen → äpplena, kärnämnen → kärnämnena. Ändelsen -en används när pluralformen inte slutar på -n.",
+    examples: ["hus → husen", "barn → barnen", "äpplen → äpplena", "kärnämnen → kärnämnena"],
+    itemIds: ["7-23", "6-21"],
+  },
+  {
+    id: "r8",
     title: "Efter vissa ord – obestämd form",
     explanation:
       "Efter min, din, hans, hennes, vår, er, deras, vilken/vilket/vilka, samma, många, några och inga står substantivet i obestämd form. Det gäller även efter en och ett.",
@@ -109,12 +141,12 @@ export const SUBSTANTIV_RULES = [
     itemIds: ["7-6", "7-11", "7-12", "7-25", "7-1"],
   },
   {
-    id: "r5",
+    id: "r9",
     title: "Den, det, de – när vi pekar tillbaka",
     explanation:
       "När vi pekar tillbaka på något vi redan har nämnt använder vi den, det eller de + bestämd form: den nya bilen, det stora huset, de där husen.",
     examples: ["den nya bilen", "det stora huset", "den tidningen", "de där husen"],
-    itemIds: ["7-14", "7-17", "7-23", "7-7"],
+    itemIds: ["7-14", "7-5", "7-26", "7-7"],
   },
 ];
 
