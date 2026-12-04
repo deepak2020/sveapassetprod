@@ -8,7 +8,9 @@ import PackQuizRunner from "@/components/grammar/substantiv/PackQuizRunner";
 import { PACK_RULES } from "@/data/substantivPack/rules";
 
 export default function GrammatikSubstantivD() {
-  const [mode, setMode] = useState("regler");
+  const [mode, setMode] = useState(() =>
+    new URLSearchParams(window.location.search).get("tab") === "quiz" ? "quiz" : "regler"
+  );
   const [quiz, setQuiz] = useState(null);
 
   const Tab = ({ id, label, Icon }) => (

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft, ListChecks, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RuleCard from "@/components/grammar/substantiv/RuleCard";
 import PackTable from "@/components/grammar/substantiv/PackTable";
@@ -37,16 +37,24 @@ export default function SubstantivPack() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-1">
-      <div className="flex items-center justify-between gap-2 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
         <Link
           to="/grammar/substantiv"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="w-4 h-4" /> Tillbaka till modulen
         </Link>
-        <Button size="sm" onClick={() => window.print()} className="gap-1.5">
-          <Printer className="w-4 h-4" /> Skriv ut
-        </Button>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/grammar/substantiv?tab=quiz"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted transition-colors"
+          >
+            <ListChecks className="w-4 h-4" /> Quiz och övningar online
+          </Link>
+          <Button size="sm" onClick={() => window.print()} className="gap-1.5">
+            <Printer className="w-4 h-4" /> Skriv ut
+          </Button>
+        </div>
       </div>
 
       <header className="pt-4">
@@ -117,6 +125,13 @@ export default function SubstantivPack() {
       <Part title="Del D. Quizbank">
         <p className="text-xs italic text-muted-foreground">
           Skriv ut den här delen utan del E. Varje quiz kan användas som arbetsblad.
+        </p>
+        <p className="text-xs text-muted-foreground print:hidden">
+          Alla quiz finns också online med rättning och förklaringar:{" "}
+          <Link to="/grammar/substantiv?tab=quiz" className="underline">
+            öppna quizbanken
+          </Link>
+          .
         </p>
         {allQuizzes.map((quiz) => (
           <PackQuizPrint key={quiz.id} quiz={quiz} />
