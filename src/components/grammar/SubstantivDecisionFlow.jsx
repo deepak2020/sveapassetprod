@@ -44,11 +44,11 @@ export default function SubstantivDecisionFlow() {
                 <p>en bil · ett hus</p>
               </Step>
               <Arrow />
-              <Step label="2. Obestämd form (regel 1)">
+              <Step label="2. Obestämd form (A1)">
                 <p>en/ett + ordet</p>
               </Step>
               <Arrow />
-              <Step label="3. Bestämd form (regel 4–5)">
+              <Step label="3. Bestämd form (A2)">
                 <p>en-ord: bilen (-en)</p>
                 <p>ett-ord: huset (-et)</p>
               </Step>
@@ -60,12 +60,12 @@ export default function SubstantivDecisionFlow() {
                 <p>en bil · ett hus</p>
               </Step>
               <Arrow />
-              <Step label="2. Obestämd plural (regel 2–3)">
+              <Step label="2. Obestämd plural (A2)">
                 <p>en-ord: bilar, blommor, katter (-ar/-or/-er)</p>
                 <p>ett-ord: hus, barn (samma) eller äpplen, länder (-n/-er)</p>
               </Step>
               <Arrow />
-              <Step label="3. Bestämd plural (regel 6–7)">
+              <Step label="3. Bestämd plural (A2)">
                 <p>en-ord: bilarna (-na)</p>
                 <p>ett-ord: husen, äpplena (-en/-a)</p>
               </Step>
@@ -76,9 +76,9 @@ export default function SubstantivDecisionFlow() {
             <Info className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
             <p className="text-[13px] leading-relaxed">
               Står <span className="font-semibold">min, ingen, många, vilken</span> eller{" "}
-              <span className="font-semibold">samma</span> före ordet? Välj obestämd form (regel 8). Pekar du tillbaka med{" "}
+              <span className="font-semibold">samma</span> före ordet? Välj obestämd form (A4 och A6). Pekar du tillbaka med{" "}
               <span className="font-semibold">den, det</span> eller <span className="font-semibold">de</span>? Välj bestämd
-              form (regel 9).
+              form (A3).
             </p>
           </div>
         </div>

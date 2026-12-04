@@ -40,6 +40,7 @@ import SignupNudge from './components/shared/SignupNudge';
 import Grammar from './pages/Grammar';
 import GrammarTopic from './pages/GrammarTopic';
 import GrammatikSubstantivD from './pages/GrammatikSubstantivD';
+import SubstantivPack from './pages/SubstantivPack';
 import VerbPractice from './pages/VerbPractice';
 import AdminGrammar from './pages/AdminGrammar';
 import AdminUsers from './pages/AdminUsers';
@@ -91,6 +92,7 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/grammatik/substantiv/paket" element={<SubstantivPack />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />

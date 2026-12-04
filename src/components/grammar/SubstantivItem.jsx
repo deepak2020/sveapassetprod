@@ -37,7 +37,9 @@ export default function SubstantivItem({ item, values, onChange, checked }) {
         ))}
       </div>
 
-      <p className="text-xs italic text-muted-foreground">({item.hints.join(", ")})</p>
+      {item.hints && item.hints.length > 0 && (
+        <p className="text-xs italic text-muted-foreground">({item.hints.join(", ")})</p>
+      )}
 
       {checked && allRight && (
         <p className="inline-flex items-center gap-1.5 text-sm text-emerald-600">
