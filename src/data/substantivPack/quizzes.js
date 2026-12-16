@@ -459,23 +459,26 @@ const isAutoChecked = (item) => Boolean(item.answers || item.options || item.wro
 // Blandat quiz: tar en uppgift i taget från så många olika quiz (regler) som möjligt.
 export const getRandomQuiz = (count = 12) => {
   const pools = shuffle(
-    PACK_QUIZZES.map((quiz) => shuffle(quiz.items.filter(isAutoChecked)))
-  ).filter((pool) => pool.length > 0);
+    PACK_QUIZZES.map((quiz) => ({
+      task: quiz.title,
+      items: shuffle(quiz.items.filter(isAutoChecked)),
+    }))
+  ).filter((pool) => pool.items.length > 0);
 
   const items = [];
   for (let round = 0; items.length < count; round++) {
-    const available = pools.filter((pool) => pool.length > round);
+    const available = pools.filter((pool) => pool.items.length > round);
     if (available.length === 0) break;
     for (const pool of available) {
       if (items.length >= count) break;
-      items.push(pool[round]);
+      items.push({ ...pool.items[round], task: pool.task });
     }
   }
 
   return {
     id: "SLUMP",
     title: "Slumpquiz",
-    instruction: "Blandade uppgifter från alla 18 regler. Läs varje uppgift noga.",
+    instruction: "Varje fråga säger vad du ska göra. Skriv svaret i fältet.",
     items: shuffle(items),
   };
 };

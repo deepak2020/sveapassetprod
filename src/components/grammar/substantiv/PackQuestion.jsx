@@ -15,9 +15,14 @@ export default function PackQuestion({
   showModel,
   onToggleModel,
 }) {
+  const task = item.task ? (
+    <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">{item.task}</p>
+  ) : null;
+
   if (item.options) {
     return (
       <div className="space-y-2">
+        {task}
         <p className="text-base font-medium">{item.prompt}</p>
         <div className="space-y-2">
           {item.options.map((option, i) => {
@@ -63,6 +68,7 @@ export default function PackQuestion({
   if (item.wrong) {
     return (
       <div className="space-y-3">
+        {task}
         <p className="text-lg leading-relaxed">
           <span className="rounded bg-red-50 px-1.5 py-0.5 text-red-700 dark:bg-red-950/40 dark:text-red-300">
             {item.wrong}
@@ -105,17 +111,21 @@ export default function PackQuestion({
 
   if (item.answers) {
     return (
-      <SubstantivItem
-        item={{ ...item, hints: item.hints || [] }}
-        values={values}
-        onChange={onGapChange}
-        checked={checked}
-      />
+      <div className="space-y-2">
+        {task}
+        <SubstantivItem
+          item={{ ...item, hints: item.hints || [] }}
+          values={values}
+          onChange={onGapChange}
+          checked={checked}
+        />
+      </div>
     );
   }
 
   return (
     <div className="space-y-3">
+      {task}
       <p className="text-sm font-medium">{item.prompt}</p>
       <Textarea
         value={values[item.id] || ""}
