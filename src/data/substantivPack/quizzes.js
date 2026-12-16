@@ -444,3 +444,38 @@ export const PACK_QUIZZES = [
 ];
 
 export const getQuiz = (id) => PACK_QUIZZES.find((q) => q.id === id);
+
+const shuffle = (list) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+const isAutoChecked = (item) => Boolean(item.answers || item.options || item.wrong);
+
+// Blandat quiz: tar en uppgift i taget från så många olika quiz (regler) som möjligt.
+export const getRandomQuiz = (count = 12) => {
+  const pools = shuffle(
+    PACK_QUIZZES.map((quiz) => shuffle(quiz.items.filter(isAutoChecked)))
+  ).filter((pool) => pool.length > 0);
+
+  const items = [];
+  for (let round = 0; items.length < count; round++) {
+    const available = pools.filter((pool) => pool.length > round);
+    if (available.length === 0) break;
+    for (const pool of available) {
+      if (items.length >= count) break;
+      items.push(pool[round]);
+    }
+  }
+
+  return {
+    id: "SLUMP",
+    title: "Slumpquiz",
+    instruction: "Blandade uppgifter från alla 18 regler. Läs varje uppgift noga.",
+    items: shuffle(items),
+  };
+};

@@ -1,5 +1,7 @@
+import { Shuffle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PACK_STAGES } from "@/data/substantivPack/plan";
-import { getQuiz } from "@/data/substantivPack/quizzes";
+import { getQuiz, getRandomQuiz } from "@/data/substantivPack/quizzes";
 import { MOCK_SECTIONS } from "@/data/substantivPack/mockTest";
 
 function QuizButton({ quiz, onStart }) {
@@ -20,6 +22,16 @@ function QuizButton({ quiz, onStart }) {
 export default function QuizPicker({ onStart }) {
   return (
     <div className="space-y-4">
+      <div className="rounded-2xl border-2 border-primary/40 bg-primary/5 p-4 space-y-2">
+        <p className="text-xs font-bold uppercase tracking-wide text-primary">Slumpquiz</p>
+        <p className="text-sm font-medium leading-tight">
+          12 uppgifter från olika regler, i slumpad ordning. Ny blandning varje gång.
+        </p>
+        <Button size="sm" className="gap-1.5" onClick={() => onStart(getRandomQuiz(12))}>
+          <Shuffle className="w-4 h-4" /> Starta slumpquiz
+        </Button>
+      </div>
+
       {PACK_STAGES.map((stage) => {
         const quizzes = stage.quizzes.map(getQuiz).filter(Boolean);
         return (
