@@ -3,6 +3,7 @@ import { ArrowLeft, PenLine } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import LoginGate from "@/components/shared/LoginGate";
 import ChoiceDrill from "@/components/skrivguide/ChoiceDrill";
+import ConnectorPractice from "@/components/skrivguide/ConnectorPractice";
 import Pointers from "@/components/skrivguide/Pointers";
 import TextCompare from "@/components/skrivguide/TextCompare";
 import WritingTask from "@/components/skrivguide/WritingTask";
@@ -50,7 +51,7 @@ export default function SkrivguideD() {
         </TabsContent>
 
         <TabsContent value="sambandsord">
-          <ChoiceDrill
+          <ConnectorPractice
             items={CONNECTOR_ITEMS}
             intro="Välj det sambandsord som passar: orsak, tillägg, kontrast eller tid."
           />
