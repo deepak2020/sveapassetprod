@@ -27,7 +27,7 @@ export default function SkrivguideD() {
       <div className="space-y-2">
         <h2 className="text-sm font-semibold">Öva</h2>
         <p className="text-xs text-muted-foreground">
-          Tolv meningar från kurs D. Välj rätt sambandsord först, skriv det sedan själv.
+          Tjugofyra meningar från kurs D. Välj rätt sambandsord först, skriv det sedan själv.
         </p>
       </div>
 

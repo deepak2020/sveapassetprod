@@ -127,6 +127,78 @@ export const CONNECTOR_ITEMS = [
     correct_index: 0,
     why: "antingen … eller = ett av två alternativ · either/or",
   },
+  {
+    prompt: "Lägenheten är liten. ___ är den billig och ligger centralt.",
+    options: ["Däremot", "Dessutom", "Eftersom", "Först"],
+    correct_index: 0,
+    why: "däremot ger kontrast mellan två meningar · contrast (ordföljd: Däremot är den …)",
+  },
+  {
+    prompt: "Jag har ingen bil. ___ tar jag bussen till jobbet.",
+    options: ["I stället", "Trots att", "Dels", "När"],
+    correct_index: 0,
+    why: "i stället = en annan lösning · instead",
+  },
+  {
+    prompt: "Han har bott i Sverige i tio år. Han har ___ inte lärt sig svenska.",
+    options: ["ändå", "alltså", "nämligen", "ifall"],
+    correct_index: 0,
+    why: "ändå = trots det · still, anyway",
+  },
+  {
+    prompt: "Hon arbetar heltid ___ hon studerar svenska.",
+    options: ["samtidigt som", "i stället för", "till exempel", "däremot"],
+    correct_index: 0,
+    why: "samtidigt som = två saker på samma gång · at the same time",
+  },
+  {
+    prompt: "Du behöver personnummer, bankkonto och bostad. ___: mycket att ordna på en gång.",
+    options: ["Med andra ord", "Å andra sidan", "Trots att", "Ifall"],
+    correct_index: 0,
+    why: "med andra ord sammanfattar det du sagt · in other words",
+  },
+  {
+    prompt: "Man kan öva svenska på många sätt, ___ genom språkkafé och poddar.",
+    options: ["till exempel", "ändå", "dock", "så att"],
+    correct_index: 0,
+    why: "till exempel ger ett exempel · for example",
+  },
+  {
+    prompt: "Du får komma på intervjun ___ du har med dig dina papper.",
+    options: ["ifall", "trots att", "dels", "alltså"],
+    correct_index: 0,
+    why: "ifall = om, ett villkor · in case, if",
+  },
+  {
+    prompt: "___ väder kan vi ses på biblioteket klockan fem.",
+    options: ["Oavsett", "Eftersom", "Dels", "Nämligen"],
+    correct_index: 0,
+    why: "oavsett = det spelar ingen roll · regardless of",
+  },
+  {
+    prompt: "Hon är ___ duktig på svenska, men hon vågar inte prata.",
+    options: ["visserligen", "nämligen", "alltså", "däremot"],
+    correct_index: 0,
+    why: "visserligen … men = du håller med lite · admittedly",
+  },
+  {
+    prompt: "Du måste boka tid först. Det finns ___ ingen drop-in.",
+    options: ["nämligen", "ändå", "däremot", "ifall"],
+    correct_index: 0,
+    why: "nämligen förklarar varför · namely",
+  },
+  {
+    prompt: "Jag kan inte komma i morgon, ___ jag jobbar sent.",
+    options: ["ty", "dock", "alltså", "ändå"],
+    correct_index: 0,
+    why: "ty = eftersom, formellt · because (formal)",
+  },
+  {
+    prompt: "Kursen är på distans, ___ kan du studera när du vill.",
+    options: ["därmed", "trots att", "dels", "nämligen"],
+    correct_index: 0,
+    why: "därmed = därför, formellt · thereby",
+  },
 ];
 
 // Structures for advice and for time, from the same material.

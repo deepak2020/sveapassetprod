@@ -49,6 +49,24 @@ const GROUPS = [
     words: ["å ena sidan … å andra sidan"],
     example: "Å ena sidan är det lugnt här, å andra sidan är det långt till stan.",
   },
+  {
+    sv: "Nyans",
+    en: "nuance, precision",
+    words: ["däremot", "ändå", "i stället", "visserligen", "nämligen"],
+    example: "Visserligen är det dyrt, men å andra sidan ligger det nära jobbet.",
+  },
+  {
+    sv: "Förklara och exemplifiera",
+    en: "clarify, give examples",
+    words: ["med andra ord", "alltså", "till exempel", "därmed"],
+    example: "Med andra ord: du behöver både språk och kontakter.",
+  },
+  {
+    sv: "Villkor och formellt",
+    en: "condition, formal",
+    words: ["ifall", "oavsett", "samtidigt som", "emellertid", "ty"],
+    example: "Ifall du inte har personnummer kan du ändå boka tid.",
+  },
 ];
 
 const RULES = [
