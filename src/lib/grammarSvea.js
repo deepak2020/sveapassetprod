@@ -15,7 +15,7 @@ Substantiven i uppgiften (grundform): ${hints.join(", ")}
 Rätt svar: ${correct}
 Elevens svar: ${user}
 
-Förklara på enkel svenska i 2–3 meningar varför "${correct}" är rätt form just här, och vad eleven ska tänka på: om substantivet ska stå i obestämd eller bestämd form, och om det ska ha artikel (en/ett) eller inte. Utgå bara från den här meningen och hitta inte på andra exempel. Ingen punktlista.`,
+Förklara på enkel engelska i 2–3 meningar varför "${correct}" är rätt form just här, och vad eleven ska tänka på: om substantivet ska stå i obestämd eller bestämd form, och om det ska ha artikel (en/ett) eller inte. Behåll de svenska orden och meningsexemplen på svenska, men förklara regeln på engelska. Utgå bara från den här meningen och hitta inte på andra exempel. Ingen punktlista.`,
       response_json_schema: {
         type: "object",
         properties: { explanation: { type: "string" } },
