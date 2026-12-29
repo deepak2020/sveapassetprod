@@ -57,6 +57,6 @@ export const SFI_COURSES = [
     border: "border-orange-200 dark:border-orange-800",
     badge: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
     level: "advanced",
-    topics: ["Passivform", "Modalverb", "Villkorliga Meningar", "Komplex Ordföljning", "Akademisk Ordförråd", "Idiomatiska Uttryck", "Formella Rapporter & Brev", "Jobbansökningar"],
+    topics: ["Passivform", "Arbetslivet i Sverige", "Ekonomi & privatekonomi", "Lagar & rättigheter", "Hälsa & sjukvård", "Media & källkritik", "Miljö & hållbarhet", "Sveriges historia"],
   },
 ];
